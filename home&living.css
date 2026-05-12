@@ -1,0 +1,188 @@
+body {
+  width: 100%;
+}
+
+#sortbypriceAndName {
+  width: min(1180px, calc(100% - 32px));
+  margin: 22px auto 0;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+#sort,
+#sortNames,
+#filter {
+  min-height: 42px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f8fafc;
+  color: var(--text);
+  font-weight: 700;
+  outline: none;
+}
+
+#sort:focus,
+#sortNames:focus,
+#filter:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+}
+
+#container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 22px auto 42px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 22px;
+  border: 0;
+  padding: 0;
+}
+
+#container > div {
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#container > div:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139, 92, 246, 0.34);
+  box-shadow: var(--shadow-strong);
+}
+
+#container > div > img {
+  width: 100%;
+  aspect-ratio: 1 / 1.16;
+  object-fit: cover;
+  background: #f1f5f9;
+  transition: transform 0.28s ease;
+}
+
+#container > div:hover > img {
+  transform: scale(1.04);
+}
+
+#container > div > img ~ div,
+#container > div h4,
+#container > div button {
+  margin: 10px 14px;
+}
+
+#container > div h4 {
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+#container > div h4::after {
+  content: "  4.2 ★";
+  color: #065f46;
+  font-weight: 800;
+}
+
+#container > div > img ~ button {
+  width: calc(100% - 28px);
+  border: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-sizing: border-box;
+  padding: 11px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  box-shadow: 0 12px 24px rgba(139, 92, 246, 0.2);
+}
+
+#container > div > img ~ button:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  box-shadow: 0 16px 30px rgba(139, 92, 246, 0.28);
+}
+
+#container > div > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#container > div > div > p {
+  margin: 0 5px 0 0;
+}
+
+#container > div > div > p:nth-child(2) {
+  color: #94a3b8;
+  font-size: 13px;
+  padding-top: 0;
+  text-decoration: line-through;
+  margin-left: 0;
+}
+
+#container > div > div > p + p + p {
+  color: #059669;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#end-container {
+  background: #0f172a;
+  color: #cbd5e1;
+  margin: 30px auto 0;
+  padding: clamp(28px, 5vw, 58px) clamp(18px, 5vw, 72px);
+}
+
+#table {
+  width: min(680px, 100%);
+  text-align: left;
+  font-size: 15px;
+  border-spacing: 0 8px;
+}
+
+#table th,
+#end-container h4 {
+  color: #ffffff;
+}
+
+#table td {
+  color: #cbd5e1;
+  padding: 3px 28px 3px 0;
+}
+
+#end-container > div:nth-child(2) {
+  width: 100%;
+  margin: 22px auto 0;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+#end-container > div:nth-child(2) > h4 {
+  margin: 18px auto 8px;
+}
+
+@media all and (max-width: 767px) {
+  #sortbypriceAndName,
+  #container {
+    width: calc(100% - 24px);
+  }
+
+  #sortbypriceAndName {
+    justify-content: flex-start;
+  }
+
+  #container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
